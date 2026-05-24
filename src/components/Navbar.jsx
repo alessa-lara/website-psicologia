@@ -6,8 +6,9 @@ const Navbar = () => {
     const menuItems = [
         { name: "INICIO", id: "inicio" },
         { name: "SOBRE", id: "sobre" },
+        { name: "SAÚDE", id: "saude" },
         { name: "SERVIÇOS", id: "servicos" },
-        { name: "BEM-ESTAR", id: "bem-estar" },
+        { name: "TERAPIA", id: "terapia" },
         { name: "DEPOIMENTOS", id: "depoimentos" },
         { name: "DÚVIDAS", id: "duvidas" },
         { name: "CONTATO", id: "contato" },
@@ -24,9 +25,9 @@ const Navbar = () => {
     return (
         <nav className="bg-white shadow-sm sticky top-0 z-50">
             <div className="flex justify-between items-center px-6 md:px-16 py-4">
-                <div className="text-2xl font-bold text-primary cursor-pointer" onClick={() => handleScroll('inicio')}>
+                <h1 className="text-2xl font-bold text-primary cursor-pointer" onClick={() => handleScroll('inicio')}>
                     Leonardo Santos
-                </div>
+                </h1>
 
                 {/* Menu desktop */}
                 <ul className="hidden lg:flex gap-8 text-gray-700 font-medium">

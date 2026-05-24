@@ -7,7 +7,11 @@ export default {
     theme: {
         extend: {
             colors: {
-                primary: "#4f46e5",  // cor roxa/índigo - você pode mudar depois
+                primary: "#5e783a",
+                primary_fg: '#f9f8f6',
+                primary_dark: "#4a5d3a",
+                secondary: '#ede8de',
+                secondary_fg: '#43532d',
             },
         },
     },

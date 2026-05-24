@@ -1,11 +1,11 @@
-import { useState, useEffect } from 'react';
-import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
+import { useState, useEffect, useRef } from 'react';
+import { Quote } from 'lucide-react'
 
 const Feedback = () => {
     const depoimentos = [
         {
             texto:
-                "O acompanhamento psicológico tem sido essencial na minha vida, tendo em conta diversos momentos difíceis que eu estava passando. Em meio uma crise emocional e de ansiedade, me vi acolhida e verdadeiramente ouvida desde a primeira sessão. Ter a ajuda do Léo fez toda a diferença para entender e melhorar quem eu sou a cada dia. Sou imensamente grata por todo apoio dele.",
+                "O acompanhimento psicológico tem sido essencial na minha vida, tendo em conta diversos momentos difíceis que eu estava passando. Em meio uma crise emocional e de ansiedade, me vi acolhida e verdadeiramente ouvida desde a primeira sessão. Ter a ajuda do Léo fez toda a diferença para entender e melhorar quem eu sou a cada dia. Sou imensamente grata por todo apoio dele.",
             nome: "Paciente K.",
             profissao: "Psicoterapia",
         },
@@ -24,14 +24,71 @@ const Feedback = () => {
     ];
 
     const [currentIndex, setCurrentIndex] = useState(0);
+    const [touchStart, setTouchStart] = useState(0);
+    const [touchEnd, setTouchEnd] = useState(0);
+    const carouselRef = useRef(null);
 
-    // Auto-avançar a cada 6 segundos
+    // Auto-avançar a cada 6 segundos, mas para se o usuário interagir
     useEffect(() => {
         const interval = setInterval(() => {
             setCurrentIndex((prevIndex) => (prevIndex + 1) % depoimentos.length);
         }, 6000);
         return () => clearInterval(interval);
     }, [depoimentos.length]);
+
+    const handleSwipe = () => {
+        const swipeDistance = touchEnd - touchStart;
+        if (Math.abs(swipeDistance) < 50) return; // limiar mínimo
+        if (swipeDistance > 0) {
+            // swipe direita → depoimento anterior
+            prevDepoimento();
+        } else {
+            // swipe esquerda → próximo depoimento
+            nextDepoimento();
+        }
+    };
+
+    const handleTouchStart = (e) => {
+        setTouchStart(e.targetTouches[0].clientX);
+    };
+
+    const handleTouchMove = (e) => {
+        setTouchEnd(e.targetTouches[0].clientX);
+    };
+
+    const handleTouchEnd = () => {
+        if (touchStart && touchEnd) handleSwipe();
+        setTouchStart(0);
+        setTouchEnd(0);
+    };
+
+    // Para mouse (drag) – simula swipe
+    const [mouseStart, setMouseStart] = useState(0);
+    const [mouseEnd, setMouseEnd] = useState(0);
+    const [isDragging, setIsDragging] = useState(false);
+
+    const handleMouseDown = (e) => {
+        setIsDragging(true);
+        setMouseStart(e.clientX);
+    };
+
+    const handleMouseMove = (e) => {
+        if (!isDragging) return;
+        setMouseEnd(e.clientX);
+    };
+
+    const handleMouseUp = () => {
+        if (isDragging && mouseStart && mouseEnd) {
+            const diff = mouseEnd - mouseStart;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) prevDepoimento();
+                else nextDepoimento();
+            }
+        }
+        setIsDragging(false);
+        setMouseStart(0);
+        setMouseEnd(0);
+    };
 
     const prevDepoimento = () => {
         setCurrentIndex((prevIndex) => (prevIndex - 1 + depoimentos.length) % depoimentos.length);
@@ -55,9 +112,21 @@ const Feedback = () => {
                         </p>
                     </div>
 
-                    {/* Coluna direita: carrossel de depoimentos */}
-                    <div className="relative bg-gray-50 rounded-2xl p-6 md:p-8 shadow-lg">
-                        <div className="min-h-[280px] flex flex-col ">
+                    {/* Coluna direita: carrossel de depoimentos com swipe */}
+                    <div
+                        ref={carouselRef}
+                        className="relative bg-gray-50 rounded-2xl p-6 md:p-8 shadow-lg cursor-grab active:cursor-grabbing select-none"
+                        onTouchStart={handleTouchStart}
+                        onTouchMove={handleTouchMove}
+                        onTouchEnd={handleTouchEnd}
+                        onMouseDown={handleMouseDown}
+                        onMouseMove={handleMouseMove}
+                        onMouseUp={handleMouseUp}
+                        onMouseLeave={handleMouseUp}
+                    >
+                        <Quote className="text-primary/20 text-5xl md:text-7xl mb-6" />
+
+                        <div className="min-h-[320px] flex flex-col justify-center">
                             <p className="text-gray-700 text-lg italic leading-relaxed mb-6">
                                 “{depoimentos[currentIndex].texto}”
                             </p>
@@ -66,7 +135,6 @@ const Feedback = () => {
                                 <p className="text-gray-500">{depoimentos[currentIndex].profissao}</p>
                             </div>
                         </div>
-
                         {/* Indicadores de página */}
                         <div className="flex justify-center gap-2 mt-6">
                             {depoimentos.map((_, idx) => (

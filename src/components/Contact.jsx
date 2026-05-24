@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { FaMapMarkerAlt, FaCommentDots, FaInstagram, FaWhatsapp } from 'react-icons/fa';
+import { FaMapMarkerAlt, FaCommentDots, FaInstagram } from 'react-icons/fa';
+import { MapPin, MessageCircle } from 'lucide-react';
 
-const Contato = () => {
+const Contact = () => {
     const [nome, setNome] = useState('');
     const [mensagem, setMensagem] = useState('');
 
@@ -39,7 +40,7 @@ const Contato = () => {
                             {/* Localização */}
                             <div className="flex items-start gap-4">
                                 <div className="bg-gray-100 rounded-full p-3 flex-shrink-0">
-                                    <FaMapMarkerAlt className="text-primary text-xl" />
+                                    <MapPin className="text-primary text-xl" />
                                 </div>
                                 <div>
                                     <h4 className="font-bold text-gray-900">Localização</h4>
@@ -56,7 +57,7 @@ const Contato = () => {
                             {/* Contato Direto com ícone de chat */}
                             <div className="flex items-start gap-4">
                                 <div className="bg-gray-100 rounded-full p-3 flex-shrink-0">
-                                    <FaCommentDots className="text-primary text-xl" />
+                                    <MessageCircle className="text-primary text-xl" />
                                 </div>
                                 <div>
                                     <h4 className="font-bold text-gray-900">Contato Direto</h4>
@@ -68,23 +69,24 @@ const Contato = () => {
                                 </div>
                             </div>
 
-                            {/* Instagram */}
-                            <div className="flex items-start gap-4">
-                                <div className="bg-gray-100 rounded-full p-3 flex-shrink-0">
-                                    <FaInstagram className="text-primary text-xl" />
+                            {/* instagram */}
+                            <a
+                                href="https://instagram.com/psi.leonardos"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-start gap-4 group"
+                            >
+                                <div className="bg-gray-100 rounded-full p-3 flex-shrink-0 transition-colors duration-300 group-hover:bg-primary">
+                                    <FaInstagram className="text-primary text-xl transition-colors duration-300 group-hover:text-white" />
                                 </div>
                                 <div>
-                                    <h4 className="font-bold text-gray-900">Instagram</h4>
-                                    <a
-                                        href="https://instagram.com/psi.leonardos"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="text-primary hover:underline"
-                                    >
+                                    <h4 className="font-bold text-gray-900 group-hover:text-primary">Instagram</h4>
+                                    <span className="text-gray-900 transition-colors duration-300 group-hover:text-primary">
                                         @psi.leonardos
-                                    </a>
+                                    </span>
                                 </div>
-                            </div>
+                            </a>
+
                         </div>
                     </div>
 
@@ -122,10 +124,10 @@ const Contato = () => {
                             </div>
 
                             {/* Botões lado a lado */}
-                            <div className="flex w-full gap-4">
+                            <div className="flex flex-col w-full gap-4">
                                 <button
                                     type="submit"
-                                    className="flex-1 bg-primary text-white px-6 py-3 rounded-lg hover:bg-indigo-700 transition font-medium text-center"
+                                    className="bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary_dark transition font-medium text-center"
                                 >
                                     Enviar Mensagem
                                 </button>
@@ -133,9 +135,8 @@ const Contato = () => {
                                     href="https://api.whatsapp.com/send?phone=555481383348&text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta."
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex-1 inline-flex items-center justify-center gap-2 bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition font-medium"
+                                    className="inline-flex items-center justify-center gap-2 bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary_dark transition font-medium"
                                 >
-                                    <FaWhatsapp className="text-xl" />
                                     Agendar via WhatsApp
                                 </a>
                             </div>
@@ -147,4 +148,4 @@ const Contato = () => {
     );
 };
 
-export default Contato;
+export default Contact;

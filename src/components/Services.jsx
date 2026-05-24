@@ -3,23 +3,25 @@ const Services = () => {
         {
             titulo: "Psicoterapia Individual",
             descricao:
-                "Atendimento voltado para adultos, oferecendo um espaço de escuta e acolhimento para tratar ansiedade, depressão e conflitos internos. Atendimento presencial em Passo Fundo - RS.",
+                "Um espaço de escuta e acolhimento para adultos que desejam compreender melhor suas emoções,\
+                enfrentar conflitos internos e lidar com questões como ansiedade, angústia, insegurança e\
+                sofrimento emocional.\
+                \n\nAtendimento presencial em Passo Fundo – RS.",
             imagem: "/mulher-janela.jpg",
-            link: "#",
         },
         {
             titulo: "Relacionamentos",
             descricao:
-                "Trabalho focado nos vínculos e relações, ajudando a lidar com conflitos emocionais, luto e questões de autoestima.",
+                "Atendimento voltado para dificuldades nos vínculos afetivos, conflitos emocionais,\
+                autoestima, términos, dependência emocional e padrões que se repetem nas relações.",
             imagem: "/maos.jpg",
-            link: "#",
         },
         {
             titulo: "Atendimento Online",
             descricao:
-                "Acolhimento profissional no conforto da sua casa, com a mesma qualidade e ética do atendimento presencial.",
-            imagem: "/notebook-caderno.jpg", // ajuste a extensão se necessário
-            link: "#",
+                "Acompanhamento psicológico com acolhimento, ética e profundidade, no conforto da sua casa.\
+                Uma alternativa prática e segura para quem busca cuidado emocional à distância.",
+            imagem: "/notebook-caderno.jpg",
         },
     ];
 
@@ -45,44 +47,37 @@ const Services = () => {
                     {servicos.map((servico, index) => (
                         <div
                             key={index}
-                            className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col h-full"
+                            className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
                         >
+                            {/* BUG: a imagem tem um flicker depois do hover */}
                             <img
                                 src={servico.imagem}
                                 alt={servico.titulo}
                                 className="w-full h-56 object-cover"
                             />
-                            <div className="p-6 flex flex-col flex-grow">
+                            <div className="p-6">
                                 <h3 className="text-xl font-bold text-gray-900 mb-3">
                                     {servico.titulo}
                                 </h3>
-                                <p className="text-gray-600 leading-relaxed mb-4 flex-grow">
+                                <p className="text-gray-600 leading-relaxed whitespace-pre-line">
                                     {servico.descricao}
                                 </p>
-                                <a
-                                    href={servico.link}
-                                    className="inline-flex items-center text-primary font-semibold hover:underline mt-auto"
-                                >
-                                    Saiba mais
-                                    <svg
-                                        className="w-4 h-4 ml-1"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        viewBox="0 0 24 24"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                        <path
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            strokeWidth={2}
-                                            d="M9 5l7 7-7 7"
-                                        />
-                                    </svg>
-                                </a>
                             </div>
                         </div>
                     ))}
                 </div>
+
+                {/* botao de agendamento */}
+                <div className="text-center mt-12 md:mt-16">
+                    <a
+                        href="#contato"
+                        className="inline-block bg-primary hover:bg-primary/90 text-white font-semibold
+                            px-10 py-5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 text-lg"
+                    >
+                        Agendar primeira sessão
+                    </a>
+                </div>
+
             </div>
         </section>
     );
